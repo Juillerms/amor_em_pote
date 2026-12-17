@@ -672,6 +672,7 @@
         }
 
         .step-dot {
+            font: inherit;
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.04em;
@@ -681,6 +682,12 @@
             border-radius: 999px;
             padding: 6px 10px;
             border: 1px solid #eadfcd;
+            cursor: pointer;
+        }
+
+        .step-dot:focus-visible {
+            outline: 2px solid var(--cor-secundaria);
+            outline-offset: 2px;
         }
 
         .step-dot.is-current {
@@ -732,6 +739,95 @@
         #modal-unit { color: var(--cor-preco); font-weight: 700; font-size: 0.92rem; }
 
         .modal-help { font-size: 0.86rem; color: #665d53; margin-bottom: 12px; text-align: left; }
+
+        .filling-block { text-align: left; margin-top: 4px; }
+
+        .filling-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--cor-secundaria);
+            margin-bottom: 4px;
+        }
+
+        .filling-choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .filling-option {
+            border: 1px solid #eadfcd;
+            background: #fff;
+            color: var(--cor-primaria);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filling-option.is-selected {
+            background: var(--cor-primaria);
+            color: #fff;
+            border-color: var(--cor-primaria);
+            animation: choose 0.35s ease;
+        }
+
+        .filling-note { margin: 0 0 10px; }
+
+        .combo-block { margin-top: 12px; }
+
+        .combo-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .combo-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #eadfcd;
+            border-radius: 12px;
+            padding: 8px 10px;
+        }
+
+        .combo-item.is-current { border-color: var(--cor-primaria); }
+
+        .combo-pick {
+            flex: 1;
+            text-align: left;
+            background: none;
+            border: 0;
+            padding: 0;
+            color: var(--cor-primaria);
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .combo-remove {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            border: 1px solid #eadfcd;
+            background: #fff;
+            color: var(--cor-primaria);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .dough-label { margin: 14px 0 8px; }
 
         .dough-row {
             display: flex;
@@ -861,6 +957,23 @@
             color: var(--cor-primaria);
         }
 
+        #clear-cart {
+            transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        #clear-cart.is-armed {
+            background: #f4d4d2;
+            border-color: var(--cor-primaria);
+            color: var(--cor-primaria-escura);
+            animation: clearArm 0.35s ease;
+        }
+
+        @keyframes clearArm {
+            0% { transform: scale(0.98); }
+            55% { transform: scale(1.015); }
+            100% { transform: scale(1); }
+        }
+
         .btn-small { width: auto; padding: 8px 14px; font-size: 0.85rem; margin-top: 8px; }
 
         .btn-copy-pix {
@@ -896,7 +1009,7 @@
 
         .totals strong, .summary-total strong { font-size: 1.25rem; }
 
-        .cart-line, .summary-line {
+        .summary-line {
             padding: 12px 0;
             border-bottom: 1px dashed #eadfcd;
             text-align: left;
@@ -906,6 +1019,12 @@
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 6px 12px;
+            text-align: left;
+            background: #fff;
+            border: 1.5px solid #C5A059;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
         }
 
         .cart-name, .r-name {
@@ -924,6 +1043,28 @@
         .line-total { color: var(--cor-primaria); }
 
         .cart-meta { grid-column: 1 / -1; display: flex; gap: 16px; }
+
+        .cart-filling {
+            grid-column: 1 / -1;
+            display: grid;
+            gap: 4px;
+            margin-top: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+        }
+
+        .filling-select {
+            width: 100%;
+            border: 1px solid #eadfcd;
+            background: #fff;
+            color: var(--cor-primaria);
+            border-radius: 12px;
+            padding: 8px 10px;
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
 
         .linkish {
             background: none;
@@ -960,7 +1101,7 @@
             gap: 2px 10px;
         }
 
-        .summary-dough { grid-column: 1 / -1; }
+        .summary-dough, .summary-filling { grid-column: 1 / -1; }
 
         .field {
             display: grid;
@@ -1000,8 +1141,16 @@
             color: #8d1d2c;
             font-size: 0.8rem;
             font-weight: 700;
+            line-height: 1.4;
             margin: -6px 0 12px;
             text-align: left;
+        }
+
+        #err-fulfillment {
+            margin: 12px 0 4px;
+            padding: 8px 10px;
+            background: #fdf2f3;
+            border-radius: 10px;
         }
 
         .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1041,6 +1190,9 @@
             font-size: 0.84rem;
             margin-bottom: 12px;
         }
+
+        #pickup-note,
+        #address-block { margin-top: 16px; }
 
         .receipt {
             background: #fff;
@@ -1201,7 +1353,7 @@
 
                 <div class="info-divider"></div>
                 <h3 class="fillings-title">Personalize seu Recheio</h3>
-                <p class="fillings-lead">Escolha a base cremosa perfeita para o seu panetone:</p>
+                <p class="fillings-lead">Na hora do pedido, cada panetone leva uma destas bases. A mesma massa pode sair com recheios diferentes.</p>
                 <ul class="fillings-list">
                     <li class="filling-item"><i class="fas fa-check" aria-hidden="true"></i> Ganache Choco ao Leite</li>
                     <li class="filling-item"><i class="fas fa-check" aria-hidden="true"></i> Ganache Choco Branco</li>
@@ -1211,7 +1363,7 @@
                 </ul>
             </section>
 
-            <p class="order-hint">Toque em Adicionar, escolha Chocotone ou Panetone e monte quantos quiser.</p>
+            <p class="order-hint">Toque em Adicionar, escolha a massa, o recheio e a quantidade.</p>
 
             <div id="menu">
                 <h2 class="section-title"><i class="fas fa-star" aria-hidden="true"></i> Favoritos da Chef</h2>
@@ -1257,7 +1409,7 @@
     <dialog class="sheet" id="product-dialog" aria-labelledby="modal-name">
         <div class="panel">
             <div class="panel-head">
-                <p class="eyebrow">Escolha a massa</p>
+                <p class="eyebrow">Massa e recheio</p>
                 <button type="button" class="icon-close" data-close aria-label="Fechar">×</button>
             </div>
             <div class="modal-product">
@@ -1267,7 +1419,19 @@
                     <p id="modal-unit"></p>
                 </div>
             </div>
-            <p class="modal-help">A quantidade vale para cada massa. Dá para levar as duas no mesmo pedido.</p>
+            <p class="modal-help">Marque um recheio e ajuste a quantidade. Para outro recheio, toque nele e monte de novo.</p>
+            <div class="filling-block">
+                <p class="filling-label" id="filling-label">Recheio</p>
+                <div class="filling-choices" id="filling-choices" role="radiogroup" aria-labelledby="filling-label">
+                    <button type="button" class="filling-option" role="radio" data-filling="ganache-leite" aria-checked="false">Ganache Choco ao Leite</button>
+                    <button type="button" class="filling-option" role="radio" data-filling="ganache-branco" aria-checked="false">Ganache Choco Branco</button>
+                    <button type="button" class="filling-option" role="radio" data-filling="ganache-amargo" aria-checked="false">Ganache Choco Amargo</button>
+                    <button type="button" class="filling-option" role="radio" data-filling="brigadeiro-gourmet" aria-checked="false">Brigadeiro Gourmet</button>
+                    <button type="button" class="filling-option" role="radio" data-filling="creme-ninho" aria-checked="false">Creme de Ninho</button>
+                </div>
+            </div>
+            <p class="filling-label dough-label">Massa</p>
+            <p class="modal-help filling-note">O + e o − valem só para o recheio marcado.</p>
             <div id="modal-doughs">
                 <div class="dough-row" data-dough="chocotone">
                     <div class="dough-copy">
@@ -1302,6 +1466,10 @@
                     </div>
                 </div>
             </div>
+            <div class="combo-block" id="combo-block" hidden>
+                <p class="filling-label">Nesta escolha</p>
+                <ul class="combo-list" id="combo-list"></ul>
+            </div>
             <div class="actions">
                 <button type="button" class="btn-primary" id="modal-confirm" disabled>Escolha a quantidade</button>
             </div>
@@ -1312,9 +1480,9 @@
         <div class="panel">
             <div class="panel-head">
                 <div class="stepper-head" id="stepper-head">
-                    <span class="step-dot" data-step="cart">Pedido</span>
-                    <span class="step-dot" data-step="details">Dados</span>
-                    <span class="step-dot" data-step="receipt">Nota</span>
+                    <button type="button" class="step-dot" data-step="cart">Pedido</button>
+                    <button type="button" class="step-dot" data-step="details">Dados</button>
+                    <button type="button" class="step-dot" data-step="receipt">Nota</button>
                 </div>
                 <button type="button" class="icon-close" data-close aria-label="Fechar">×</button>
             </div>
@@ -1347,8 +1515,9 @@
                 </aside>
 
                 <label class="field" for="customer-name">Seu nome
-                    <input id="customer-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="60" placeholder="Nome e sobrenome">
+                    <input id="customer-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="60" placeholder="Nome e sobrenome" aria-describedby="name-hint">
                 </label>
+                <p class="hint" id="name-hint" style="margin:-6px 0 12px;">Somente letras. Pode usar espaço, hífen e apóstrofo.</p>
                 <p class="field-error" id="err-customer-name" hidden></p>
 
                 <label class="field" for="customer-phone">WhatsApp
@@ -1425,6 +1594,14 @@
             { id: "panetone", name: "Panetone", detail: "Frutas Secas" }
         ];
 
+        const FILLINGS = [
+            { id: "ganache-leite", name: "Ganache Choco ao Leite" },
+            { id: "ganache-branco", name: "Ganache Choco Branco" },
+            { id: "ganache-amargo", name: "Ganache Choco Amargo" },
+            { id: "brigadeiro-gourmet", name: "Brigadeiro Gourmet" },
+            { id: "creme-ninho", name: "Creme de Ninho" }
+        ];
+
         const PRODUCTS = [
             { id: "branco-frutas", name: "Chocolate Branco com Frutas Secas", description: "Cobertura cremosa de chocolate branco decorado com seleção premium de frutas secas e castanhas.", price: 89, image: "whatsapp image 2025-12-03 at 20.26.07 (6).jpeg", featured: true },
             { id: "nutella-morango", name: "Chocolate e Nutella com Morango", description: "Super recheado, cobertura de chocolate ao leite e morangos frescos selecionados.", price: 95, image: "whatsapp image 2025-12-03 at 20.26.07.jpeg", featured: true },
@@ -1444,8 +1621,10 @@
         let currentStep = "cart";
         let phoneDigits = "";
         let clearArmed = false;
+        let clearTimer = 0;
         let toastTimer = 0;
-        const modalQty = { chocotone: 0, panetone: 0 };
+        let modalFilling = "";
+        let modalLines = [];
 
         const productDialog = document.getElementById("product-dialog");
         const orderDialog = document.getElementById("order-dialog");
@@ -1476,8 +1655,28 @@
             return DOUGHS.find((item) => item.id === id);
         }
 
-        function cartQty(productId, doughId) {
-            const line = cart.find((item) => item.productId === productId && item.doughId === doughId);
+        function fillingById(id) {
+            return FILLINGS.find((item) => item.id === id);
+        }
+
+        function findLine(productId, doughId, fillingId) {
+            return cart.find((item) => item.productId === productId && item.doughId === doughId && item.fillingId === fillingId);
+        }
+
+        function modalLineQty(doughId, fillingId) {
+            const line = modalLines.find((item) => item.doughId === doughId && item.fillingId === fillingId);
+            return line ? line.qty : 0;
+        }
+
+        function filterName(value) {
+            return String(value)
+                .replace(/[^\p{L}\s'’-]/gu, "")
+                .replace(/\s{2,}/g, " ")
+                .replace(/^[\s'’-]+/u, "");
+        }
+
+        function lineQty(productId, doughId, fillingId) {
+            const line = findLine(productId, doughId, fillingId);
             return line ? line.qty : 0;
         }
 
@@ -1626,11 +1825,11 @@
                 const data = JSON.parse(raw);
                 if (Array.isArray(data.cart)) {
                     cart = data.cart.filter((line) => {
-                        return productById(line.productId) && doughById(line.doughId) && Number.isInteger(line.qty) && line.qty >= 1 && line.qty <= MAX_QTY;
-                    }).map((line) => ({ productId: line.productId, doughId: line.doughId, qty: line.qty }));
+                        return productById(line.productId) && doughById(line.doughId) && fillingById(line.fillingId) && Number.isInteger(line.qty) && line.qty >= 1 && line.qty <= MAX_QTY;
+                    }).map((line) => ({ productId: line.productId, doughId: line.doughId, fillingId: line.fillingId, qty: line.qty }));
                 }
                 if (data.customer) {
-                    document.getElementById("customer-name").value = String(data.customer.name || "").slice(0, 60);
+                    document.getElementById("customer-name").value = filterName(String(data.customer.name || "")).slice(0, 60);
                     phoneDigits = normalizePhoneDigits(data.customer.phone || "");
                     document.getElementById("customer-phone").value = formatWhatsapp(phoneDigits);
                     document.getElementById("customer-address").value = String(data.customer.address || "").slice(0, 180);
@@ -1661,6 +1860,7 @@
             cart.forEach((line) => {
                 const product = productById(line.productId);
                 const dough = doughById(line.doughId);
+                const filling = fillingById(line.fillingId);
                 const other = dough.id === "chocotone" ? doughById("panetone") : doughById("chocotone");
                 const row = el("article", "cart-line");
                 const info = el("div", "cart-info");
@@ -1674,12 +1874,14 @@
                 dec.dataset.action = "dec";
                 dec.dataset.lineProduct = product.id;
                 dec.dataset.dough = dough.id;
+                dec.dataset.lineFilling = filling.id;
                 dec.setAttribute("aria-label", line.qty === 1 ? `Remover ${product.name}` : `Diminuir ${product.name}`);
                 const inc = el("button", "qty-btn", "+");
                 inc.type = "button";
                 inc.dataset.action = "inc";
                 inc.dataset.lineProduct = product.id;
                 inc.dataset.dough = dough.id;
+                inc.dataset.lineFilling = filling.id;
                 inc.disabled = line.qty >= MAX_QTY;
                 inc.setAttribute("aria-label", `Aumentar ${product.name}`);
                 const stepper = el("div", "stepper");
@@ -1691,14 +1893,30 @@
                 swap.dataset.action = "swap";
                 swap.dataset.lineProduct = product.id;
                 swap.dataset.dough = dough.id;
+                swap.dataset.lineFilling = filling.id;
                 const remove = el("button", "linkish", "Remover");
                 remove.type = "button";
                 remove.dataset.action = "remove";
                 remove.dataset.lineProduct = product.id;
                 remove.dataset.dough = dough.id;
+                remove.dataset.lineFilling = filling.id;
                 const meta = el("div", "cart-meta");
                 meta.append(swap, remove);
-                row.append(info, controls, meta);
+                const fillingField = el("label", "cart-filling", "Recheio");
+                const select = document.createElement("select");
+                select.className = "filling-select";
+                select.dataset.lineProduct = product.id;
+                select.dataset.lineDough = dough.id;
+                select.dataset.lineFilling = filling.id;
+                select.setAttribute("aria-label", `Recheio de ${product.name}, ${dough.name}`);
+                FILLINGS.forEach((option) => {
+                    const choice = el("option", null, option.name);
+                    choice.value = option.id;
+                    select.append(choice);
+                });
+                select.value = filling ? filling.id : FILLINGS[0].id;
+                fillingField.append(select);
+                row.append(info, controls, meta, fillingField);
                 wrap.append(row);
             });
             document.getElementById("cart-count-label").textContent = unitLabel(cartCount());
@@ -1711,11 +1929,13 @@
             cart.forEach((line) => {
                 const product = productById(line.productId);
                 const dough = doughById(line.doughId);
+                const filling = fillingById(line.fillingId);
                 const item = el("li", "summary-line");
                 const name = el("span", "summary-name", `${line.qty}× ${product.name}`);
                 const doughText = el("span", "summary-dough", `${dough.name} · ${dough.detail}`);
+                const fillingText = el("span", "summary-filling", `Recheio: ${filling.name}`);
                 const subtotal = el("strong", null, money(line.qty * product.price));
-                item.append(name, subtotal, doughText);
+                item.append(name, subtotal, doughText, fillingText);
                 list.append(item);
             });
             document.getElementById("details-total").textContent = money(cartTotal());
@@ -1731,8 +1951,10 @@
             cart.forEach((line, index) => {
                 const product = productById(line.productId);
                 const dough = doughById(line.doughId);
+                const filling = fillingById(line.fillingId);
                 lines.push(`*${index + 1}. ${product.name}*`);
                 lines.push(`Massa: ${dough.name} (${dough.detail})`);
+                lines.push(`Recheio: ${filling.name}`);
                 lines.push(`${line.qty} × ${money(product.price)} = ${money(line.qty * product.price)}`);
                 lines.push("");
             });
@@ -1774,10 +1996,12 @@
             cart.forEach((line, index) => {
                 const product = productById(line.productId);
                 const dough = doughById(line.doughId);
+                const filling = fillingById(line.fillingId);
                 const block = el("div", "r-item");
                 block.append(
                     el("p", "r-name", `${index + 1}. ${product.name}`),
                     el("p", "r-dough", `Massa: ${dough.name} (${dough.detail})`),
+                    el("p", "r-dough", `Recheio: ${filling.name}`),
                     el("p", "r-math", `${line.qty} × ${money(product.price)} = ${money(line.qty * product.price)}`)
                 );
                 inner.append(block);
@@ -1834,6 +2058,22 @@
             if (title) title.focus({ preventScroll: true });
         }
 
+        function goToStep(step) {
+            if (step === currentStep) return;
+            if (step === "receipt") {
+                const data = validateDetails();
+                if (!data) {
+                    if (currentStep !== "details") setStep("details");
+                    const field = document.querySelector("#step-details .is-invalid, #step-details [aria-invalid='true']");
+                    if (field && field.focus) field.focus({ preventScroll: true });
+                    return;
+                }
+                customerClean = data;
+                save();
+            }
+            setStep(step);
+        }
+
         function openOrder(step) {
             if (cart.length === 0) {
                 toast("Escolha um panetone para começar o pedido.");
@@ -1858,11 +2098,11 @@
             syncBar();
         }
 
-        function setLineQty(productId, doughId, qty) {
-            const line = cart.find((item) => item.productId === productId && item.doughId === doughId);
+        function setLineQty(productId, doughId, fillingId, qty) {
+            const line = findLine(productId, doughId, fillingId);
             if (!line) return;
             if (qty > MAX_QTY) {
-                toast("O máximo por massa é 30 unidades.");
+                toast("O máximo desta combinação é 30 unidades.");
                 return;
             }
             if (qty <= 0) cart = cart.filter((item) => item !== line);
@@ -1870,14 +2110,33 @@
             afterCartChange();
         }
 
-        function toggleDough(productId, doughId) {
-            const next = doughId === "chocotone" ? "panetone" : "chocotone";
-            const line = cart.find((item) => item.productId === productId && item.doughId === doughId);
+        function setLineFilling(productId, doughId, fromFilling, toFilling) {
+            if (!fillingById(toFilling) || fromFilling === toFilling) return;
+            const line = findLine(productId, doughId, fromFilling);
             if (!line) return;
-            const other = cart.find((item) => item.productId === productId && item.doughId === next);
+            const other = findLine(productId, doughId, toFilling);
             if (other) {
                 if (other.qty + line.qty > MAX_QTY) {
-                    toast("Essa massa já chegou ao máximo de 30.");
+                    toast("Essa combinação já chegou ao máximo de 30.");
+                    afterCartChange();
+                    return;
+                }
+                other.qty += line.qty;
+                cart = cart.filter((item) => item !== line);
+            } else {
+                line.fillingId = toFilling;
+            }
+            afterCartChange();
+        }
+
+        function toggleDough(productId, doughId, fillingId) {
+            const next = doughId === "chocotone" ? "panetone" : "chocotone";
+            const line = findLine(productId, doughId, fillingId);
+            if (!line) return;
+            const other = findLine(productId, next, fillingId);
+            if (other) {
+                if (other.qty + line.qty > MAX_QTY) {
+                    toast("Essa combinação já chegou ao máximo de 30.");
                     return;
                 }
                 other.qty += line.qty;
@@ -1888,16 +2147,87 @@
             afterCartChange();
         }
 
+        function comboSignature(lines) {
+            return lines
+                .filter((line) => line.qty > 0)
+                .map((line) => `${line.doughId}|${line.fillingId}|${line.qty}`)
+                .sort()
+                .join(",");
+        }
+
         function modalDirty() {
             if (!currentProductId) return false;
-            return DOUGHS.some((dough) => modalQty[dough.id] !== cartQty(currentProductId, dough.id));
+            const saved = cart.filter((line) => line.productId === currentProductId);
+            return comboSignature(modalLines) !== comboSignature(saved);
+        }
+
+        function modalTotalQty() {
+            return modalLines.reduce((sum, line) => sum + line.qty, 0);
+        }
+
+        function paintModalQtys(animateDough) {
+            DOUGHS.forEach((dough) => {
+                const qty = modalFilling ? modalLineQty(dough.id, modalFilling) : 0;
+                const row = document.querySelector(`#modal-doughs .dough-row[data-dough="${dough.id}"]`);
+                row.classList.toggle("has-qty", qty > 0);
+                const number = row.querySelector(".qty-num");
+                number.textContent = String(qty);
+                if (animateDough === dough.id) {
+                    number.classList.remove("bump");
+                    void number.offsetWidth;
+                    number.classList.add("bump");
+                }
+                row.querySelector('[data-dir="-1"]').disabled = qty === 0;
+                row.querySelector('[data-dir="1"]').disabled = !modalFilling || qty >= MAX_QTY;
+            });
+        }
+
+        function renderCombos() {
+            const block = document.getElementById("combo-block");
+            const list = document.getElementById("combo-list");
+            const visible = modalLines.filter((line) => line.qty > 0);
+            block.hidden = visible.length === 0;
+            list.replaceChildren();
+            visible.forEach((line) => {
+                const dough = doughById(line.doughId);
+                const filling = fillingById(line.fillingId);
+                const item = el("li", "combo-item");
+                if (line.fillingId === modalFilling) item.classList.add("is-current");
+                const pick = el("button", "combo-pick", `${line.qty}× ${dough.name} · ${filling.name}`);
+                pick.type = "button";
+                pick.dataset.comboFilling = line.fillingId;
+                const remove = el("button", "combo-remove");
+                remove.type = "button";
+                remove.innerHTML = '<i class="fas fa-xmark" aria-hidden="true"></i>';
+                remove.dataset.comboRemove = `${line.doughId}|${line.fillingId}`;
+                remove.setAttribute("aria-label", `Remover ${dough.name} com ${filling.name}`);
+                item.append(pick, remove);
+                list.append(item);
+            });
+        }
+
+        function setModalFilling(fillingId) {
+            modalFilling = fillingById(fillingId) ? fillingId : "";
+            document.querySelectorAll(".filling-option").forEach((button) => {
+                const selected = button.dataset.filling === modalFilling;
+                button.classList.toggle("is-selected", selected);
+                button.setAttribute("aria-checked", selected ? "true" : "false");
+            });
+            paintModalQtys();
+            renderCombos();
+            updateModalButton();
         }
 
         function updateModalButton() {
             const button = document.getElementById("modal-confirm");
             if (!currentProductId) return;
             const product = productById(currentProductId);
-            const qty = DOUGHS.reduce((sum, dough) => sum + modalQty[dough.id], 0);
+            const qty = modalTotalQty();
+            if (!modalFilling && qty === 0) {
+                button.disabled = true;
+                button.textContent = "Escolha o recheio";
+                return;
+            }
             const dirty = modalDirty();
             if (!dirty) {
                 button.disabled = qty === 0;
@@ -1914,23 +2244,25 @@
         }
 
         function setModalQty(doughId, next, animate) {
+            if (!modalFilling) {
+                toast("Escolha o recheio desta combinação.");
+                return;
+            }
             if (next > MAX_QTY) {
-                toast("O máximo por massa é 30 unidades.");
+                toast("O máximo desta combinação é 30 unidades.");
                 return;
             }
             const qty = Math.max(0, next);
-            modalQty[doughId] = qty;
-            const row = document.querySelector(`#modal-doughs .dough-row[data-dough="${doughId}"]`);
-            row.classList.toggle("has-qty", qty > 0);
-            const number = row.querySelector(".qty-num");
-            number.textContent = String(qty);
-            if (animate) {
-                number.classList.remove("bump");
-                void number.offsetWidth;
-                number.classList.add("bump");
+            const current = modalLines.find((line) => line.doughId === doughId && line.fillingId === modalFilling);
+            if (qty <= 0) {
+                modalLines = modalLines.filter((line) => line !== current);
+            } else if (current) {
+                current.qty = qty;
+            } else {
+                modalLines.push({ doughId, fillingId: modalFilling, qty });
             }
-            row.querySelector('[data-dir="-1"]').disabled = qty === 0;
-            row.querySelector('[data-dir="1"]').disabled = qty === MAX_QTY;
+            paintModalQtys(animate ? doughId : "");
+            renderCombos();
             updateModalButton();
         }
 
@@ -1942,7 +2274,10 @@
             image.alt = product.name;
             document.getElementById("modal-name").textContent = product.name;
             document.getElementById("modal-unit").textContent = `${money(product.price)} · aprox. 700g`;
-            DOUGHS.forEach((dough) => setModalQty(dough.id, cartQty(productId, dough.id), false));
+            modalLines = cart
+                .filter((line) => line.productId === productId)
+                .map((line) => ({ doughId: line.doughId, fillingId: line.fillingId, qty: line.qty }));
+            setModalFilling(modalLines[0] ? modalLines[0].fillingId : "");
             productDialog.querySelector(".panel").scrollTop = 0;
             if (!productDialog.open) productDialog.showModal();
         }
@@ -1951,26 +2286,35 @@
             const button = document.getElementById("modal-confirm");
             if (button.disabled || !currentProductId) return;
             const dirty = modalDirty();
+            const kept = modalLines.filter((line) => line.qty > 0);
             const productName = productById(currentProductId).name;
-            DOUGHS.forEach((dough) => {
-                const qty = modalQty[dough.id];
-                const index = cart.findIndex((line) => line.productId === currentProductId && line.doughId === dough.id);
-                if (qty <= 0) {
-                    if (index >= 0) cart.splice(index, 1);
-                    return;
-                }
-                if (index >= 0) cart[index].qty = qty;
-                else cart.push({ productId: currentProductId, doughId: dough.id, qty });
+            const next = [];
+            let placed = false;
+            const place = () => {
+                kept.forEach((line) => {
+                    next.push({
+                        productId: currentProductId,
+                        doughId: line.doughId,
+                        fillingId: line.fillingId,
+                        qty: line.qty
+                    });
+                });
+                placed = true;
+            };
+            cart.forEach((line) => {
+                if (line.productId !== currentProductId) next.push(line);
+                else if (!placed) place();
             });
+            if (!placed) place();
+            cart = next;
             productDialog.close();
             save();
             syncMenu();
             syncBar();
             if (!dirty) return;
-            const summary = DOUGHS
-                .filter((dough) => modalQty[dough.id] > 0)
-                .map((dough) => `${dough.name} × ${modalQty[dough.id]}`)
-                .join(" e ");
+            const summary = kept
+                .map((line) => `${line.qty}× ${doughById(line.doughId).name} · ${fillingById(line.fillingId).name}`)
+                .join(", ");
             toast(summary ? `${productName}: ${summary}` : "Item removido do pedido.");
             pulseProduct(currentProductId);
             if (cartCount() > 0) pulseBar();
@@ -2005,16 +2349,17 @@
 
         function validateDetails() {
             clearErrors();
-            const name = plain(document.getElementById("customer-name").value);
+            const name = plain(filterName(document.getElementById("customer-name").value));
             const phone = document.getElementById("customer-phone").value.trim();
             const address = plain(document.getElementById("customer-address").value);
             const invalid = [];
-            if (name.length < 2) invalid.push(["customer-name", "Informe seu nome."]);
+            const nameOk = /^[\p{L}]+(?:[\s'’-]+[\p{L}]+)*$/u.test(name) && (name.match(/\p{L}/gu) || []).length >= 2;
+            if (!nameOk) invalid.push(["customer-name", "Informe o nome só com letras."]);
             if (!/^\(\d{2}-9\d{4}-\d{4}\)$/.test(phone)) {
                 invalid.push(["customer-phone", "Informe o celular no formato (81-99876-5432)."]);
             }
             if (fulfillment !== "pickup" && fulfillment !== "delivery") {
-                invalid.push(["fulfillment", "Marque se você vai retirar ou se é para entrega."]);
+                invalid.push(["fulfillment", "Escolha retirar ou entrega."]);
             }
             if (fulfillment === "delivery" && address.length < 8) {
                 invalid.push(["customer-address", "Informe rua, número e bairro."]);
@@ -2038,7 +2383,29 @@
             const button = event.target.closest("[data-dir]");
             if (!button || button.disabled) return;
             const doughId = button.closest(".dough-row").dataset.dough;
-            setModalQty(doughId, modalQty[doughId] + Number(button.dataset.dir), true);
+            const current = modalFilling ? modalLineQty(doughId, modalFilling) : 0;
+            setModalQty(doughId, current + Number(button.dataset.dir), true);
+        });
+
+        document.getElementById("filling-choices").addEventListener("click", (event) => {
+            const button = event.target.closest("[data-filling]");
+            if (!button) return;
+            setModalFilling(button.dataset.filling);
+        });
+
+        document.getElementById("combo-list").addEventListener("click", (event) => {
+            const pick = event.target.closest("[data-combo-filling]");
+            if (pick) {
+                setModalFilling(pick.dataset.comboFilling);
+                return;
+            }
+            const remove = event.target.closest("[data-combo-remove]");
+            if (!remove) return;
+            const [doughId, fillingId] = remove.dataset.comboRemove.split("|");
+            modalLines = modalLines.filter((line) => !(line.doughId === doughId && line.fillingId === fillingId));
+            paintModalQtys();
+            renderCombos();
+            updateModalButton();
         });
 
         document.getElementById("modal-confirm").addEventListener("click", confirmProduct);
@@ -2049,9 +2416,22 @@
             const action = button.dataset.action;
             const product = button.dataset.lineProduct;
             const dough = button.dataset.dough;
-            if (action === "inc") setLineQty(product, dough, cartQty(product, dough) + 1);
-            if (action === "dec" || action === "remove") setLineQty(product, dough, action === "remove" ? 0 : cartQty(product, dough) - 1);
-            if (action === "swap") toggleDough(product, dough);
+            const filling = button.dataset.lineFilling;
+            if (action === "inc") setLineQty(product, dough, filling, lineQty(product, dough, filling) + 1);
+            if (action === "dec" || action === "remove") setLineQty(product, dough, filling, action === "remove" ? 0 : lineQty(product, dough, filling) - 1);
+            if (action === "swap") toggleDough(product, dough, filling);
+        });
+
+        document.getElementById("cart-lines").addEventListener("change", (event) => {
+            const select = event.target.closest("[data-line-filling]");
+            if (!select || select.tagName !== "SELECT") return;
+            setLineFilling(select.dataset.lineProduct, select.dataset.lineDough, select.dataset.lineFilling, select.value);
+        });
+
+        document.getElementById("stepper-head").addEventListener("click", (event) => {
+            const button = event.target.closest("[data-step]");
+            if (!button) return;
+            goToStep(button.dataset.step);
         });
 
         document.getElementById("go-details").addEventListener("click", () => openOrder("details"));
@@ -2061,18 +2441,25 @@
         document.getElementById("cta-order").addEventListener("click", () => openOrder("cart"));
 
         document.getElementById("clear-cart").addEventListener("click", () => {
+            const button = document.getElementById("clear-cart");
             if (!clearArmed) {
                 clearArmed = true;
-                document.getElementById("clear-cart").textContent = "Toque de novo para esvaziar";
-                setTimeout(() => {
+                button.classList.add("is-armed");
+                button.textContent = "Toque de novo para esvaziar";
+                clearTimeout(clearTimer);
+                clearTimer = setTimeout(() => {
                     clearArmed = false;
-                    const button = document.getElementById("clear-cart");
-                    if (button) button.textContent = "Esvaziar";
+                    const current = document.getElementById("clear-cart");
+                    if (!current) return;
+                    current.classList.remove("is-armed");
+                    current.textContent = "Esvaziar";
                 }, 2500);
                 return;
             }
+            clearTimeout(clearTimer);
             clearArmed = false;
-            document.getElementById("clear-cart").textContent = "Esvaziar";
+            button.classList.remove("is-armed");
+            button.textContent = "Esvaziar";
             cart = [];
             save();
             if (orderDialog.open) orderDialog.close();
@@ -2088,7 +2475,15 @@
             clearFieldError("fulfillment");
         });
 
-        document.getElementById("customer-name").addEventListener("input", () => {
+        document.getElementById("customer-name").addEventListener("input", (event) => {
+            const input = event.currentTarget;
+            const clean = filterName(input.value);
+            if (clean !== input.value) {
+                const at = input.selectionStart || 0;
+                const kept = filterName(input.value.slice(0, at)).length;
+                input.value = clean;
+                input.setSelectionRange(kept, kept);
+            }
             clearFieldError("customer-name");
             save();
         });
