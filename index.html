@@ -1533,12 +1533,13 @@
         }
 
         function syncMenu() {
-            document.querySelectorAll("[data-product]").forEach((card) => {
+            document.querySelectorAll("#menu [data-product]").forEach((card) => {
                 const qty = cart
                     .filter((line) => line.productId === card.dataset.product)
                     .reduce((sum, line) => sum + line.qty, 0);
                 const pill = card.querySelector(".in-cart-pill");
                 const button = card.querySelector(".btn-add");
+                if (!pill || !button) return;
                 if (qty > 0) {
                     pill.hidden = false;
                     pill.textContent = qty === 1 ? "1 no pedido" : `${qty} no pedido`;
@@ -1650,13 +1651,13 @@
                 const dec = el("button", "qty-btn", "−");
                 dec.type = "button";
                 dec.dataset.action = "dec";
-                dec.dataset.product = product.id;
+                dec.dataset.lineProduct = product.id;
                 dec.dataset.dough = dough.id;
                 dec.setAttribute("aria-label", line.qty === 1 ? `Remover ${product.name}` : `Diminuir ${product.name}`);
                 const inc = el("button", "qty-btn", "+");
                 inc.type = "button";
                 inc.dataset.action = "inc";
-                inc.dataset.product = product.id;
+                inc.dataset.lineProduct = product.id;
                 inc.dataset.dough = dough.id;
                 inc.disabled = line.qty >= MAX_QTY;
                 inc.setAttribute("aria-label", `Aumentar ${product.name}`);
@@ -1667,12 +1668,12 @@
                 const swap = el("button", "linkish", `Trocar para ${other.name}`);
                 swap.type = "button";
                 swap.dataset.action = "swap";
-                swap.dataset.product = product.id;
+                swap.dataset.lineProduct = product.id;
                 swap.dataset.dough = dough.id;
                 const remove = el("button", "linkish", "Remover");
                 remove.type = "button";
                 remove.dataset.action = "remove";
-                remove.dataset.product = product.id;
+                remove.dataset.lineProduct = product.id;
                 remove.dataset.dough = dough.id;
                 const meta = el("div", "cart-meta");
                 meta.append(swap, remove);
@@ -1824,14 +1825,16 @@
 
         function afterCartChange() {
             save();
-            syncMenu();
-            syncBar();
             if (cart.length === 0) {
                 if (orderDialog.open) orderDialog.close();
                 toast("Pedido vazio.");
-                return;
+            } else if (orderDialog.open && currentStep === "cart") {
+                renderCart();
+            } else if (orderDialog.open && currentStep === "details") {
+                renderDetailsSummary();
             }
-            if (orderDialog.open && currentStep === "cart") renderCart();
+            syncMenu();
+            syncBar();
         }
 
         function setLineQty(productId, doughId, qty) {
@@ -2022,7 +2025,9 @@
         document.getElementById("cart-lines").addEventListener("click", (event) => {
             const button = event.target.closest("[data-action]");
             if (!button) return;
-            const { action, product, dough } = button.dataset;
+            const action = button.dataset.action;
+            const product = button.dataset.lineProduct;
+            const dough = button.dataset.dough;
             if (action === "inc") setLineQty(product, dough, cartQty(product, dough) + 1);
             if (action === "dec" || action === "remove") setLineQty(product, dough, action === "remove" ? 0 : cartQty(product, dough) - 1);
             if (action === "swap") toggleDough(product, dough);
@@ -2049,9 +2054,9 @@
             document.getElementById("clear-cart").textContent = "Esvaziar";
             cart = [];
             save();
+            if (orderDialog.open) orderDialog.close();
             syncMenu();
             syncBar();
-            if (orderDialog.open) orderDialog.close();
             toast("Pedido esvaziado.");
         });
 
