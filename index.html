@@ -863,6 +863,27 @@
 
         .btn-small { width: auto; padding: 8px 14px; font-size: 0.85rem; margin-top: 8px; }
 
+        .btn-copy-pix {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-copy-pix.is-copied {
+            background: var(--cor-primaria);
+            color: #fff;
+            border-color: var(--cor-primaria);
+            animation: pixCopied 0.45s ease;
+        }
+
+        @keyframes pixCopied {
+            0% { transform: scale(0.96); }
+            55% { transform: scale(1.045); }
+            100% { transform: scale(1); }
+        }
+
         .totals, .summary-total {
             display: flex;
             justify-content: space-between;
@@ -1775,7 +1796,7 @@
                 inner.append(el("p", "r-data", "Recebimento: Vou retirar"));
             }
             const pix = el("div", "pix-box");
-            const copy = el("button", "btn-ghost btn-small", "Copiar chave");
+            const copy = el("button", "btn-ghost btn-small btn-copy-pix", "Copiar chave");
             copy.type = "button";
             copy.dataset.copyPix = "true";
             pix.append(
@@ -2114,13 +2135,29 @@
             toast("Abrindo o WhatsApp com a nota do pedido.");
         });
 
+        let pixCopiedTimer = 0;
+
+        function markPixCopied(button) {
+            button.classList.remove("is-copied");
+            void button.offsetWidth;
+            button.classList.add("is-copied");
+            button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Chave copiada';
+            clearTimeout(pixCopiedTimer);
+            pixCopiedTimer = setTimeout(() => {
+                if (!button.isConnected) return;
+                button.classList.remove("is-copied");
+                button.textContent = "Copiar chave";
+            }, 1600);
+        }
+
         document.getElementById("receipt").addEventListener("click", async (event) => {
-            if (!event.target.closest("[data-copy-pix]")) return;
+            const button = event.target.closest("[data-copy-pix]");
+            if (!button) return;
             try {
                 await navigator.clipboard.writeText(PIX_KEY);
-                toast("Chave PIX copiada.");
+                markPixCopied(button);
             } catch (error) {
-                toast(`Chave PIX: ${PIX_KEY}`);
+                button.textContent = PIX_KEY;
             }
         });
 
